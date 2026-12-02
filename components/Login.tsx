@@ -34,6 +34,9 @@ export default function Login() {
         </svg>
         {loading ? "Зачекай…" : "Увійти через Google"}
       </button>
+      <div className="login-links">
+        <a href="/privacy">Політика конфіденційності</a> · <a href="/terms">Умови використання</a>
+      </div>
       </div>
     </main>
   );
