@@ -1,0 +1,31 @@
+import type { Metadata, Viewport } from "next";
+import { Nunito } from "next/font/google";
+import Wallpaper from "@/components/Wallpaper";
+import "./globals.css";
+
+const nunito = Nunito({ subsets: ["latin", "cyrillic"], weight: ["400", "600", "700", "800"] });
+
+export const metadata: Metadata = {
+  title: "Какалендар",
+  description: "Трекер походів у туалет",
+  appleWebApp: { capable: true, title: "Какалендар", statusBarStyle: "default" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fff5f8",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  viewportFit: "cover",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="uk">
+      <body className={nunito.className}>
+        <Wallpaper />
+        {children}
+      </body>
+    </html>
+  );
+}
