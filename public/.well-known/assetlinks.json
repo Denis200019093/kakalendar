@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.kakalendar.twa",
+      "sha256_cert_fingerprints": [
+        "3D:4C:C8:E1:CB:4D:B2:4F:89:2A:D4:5E:85:37:31:69:51:DF:28:A0:2A:3F:BB:11:95:00:0E:C0:31:F0:6F:56"
+      ]
+    }
+  }
+]
