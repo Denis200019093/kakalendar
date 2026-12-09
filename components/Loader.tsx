@@ -1,5 +1,7 @@
+import { wallpaperUrl } from "./Wallpaper";
+
 // Full-screen loading screen: a soft-serve style poop gets piped from a nozzle,
-// tier by tier, then gets a face. Follows the phone's dark mode (the app stays light).
+// tier by tier, then gets a face. Same light background and wallpaper as the app.
 export default function Loader({ hidden = false, className = "" }: { hidden?: boolean; className?: string }) {
   return (
     <div
@@ -8,6 +10,7 @@ export default function Loader({ hidden = false, className = "" }: { hidden?: bo
       aria-label="Завантаження"
       aria-hidden={hidden}
     >
+      <div className="wallpaper loader-wallpaper" style={{ backgroundImage: wallpaperUrl }} />
       <svg className="pile" viewBox="0 0 200 220" width="150" height="165" aria-hidden>
         {/* nozzle */}
         <path className="nozzle" d="M80 0h40v8l-6 10h-28l-6-10z" />

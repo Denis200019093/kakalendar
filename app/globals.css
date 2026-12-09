@@ -200,7 +200,7 @@ h3 {
   font-weight: 800;
 }
 
-/* ---------- loader (follows phone dark mode; the app itself stays light) ---------- */
+/* ---------- loader (always light, same background as the app) ---------- */
 .loader {
   position: fixed;
   inset: 0;
@@ -216,6 +216,15 @@ h3 {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+/* the app's poop wallpaper, drawn inside the loader's own layer */
+.loader-wallpaper {
+  position: absolute;
+  z-index: 0;
+}
+.loader .pile {
+  position: relative;
+  z-index: 1;
 }
 /* freeze on the finished pile while the screen fades away */
 .loader.hidden .pile *,
@@ -435,14 +444,6 @@ h3 {
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .loader {
-    background: #000;
-  }
-  .pile-shadow {
-    fill: rgba(255, 143, 177, 0.2);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .pile *,
   .pile-body,

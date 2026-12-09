@@ -9,8 +9,8 @@ const tile = `<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280' v
 <text x='150' y='262' font-size='48' transform='rotate(-8 174 245)'>💩</text>
 </g></svg>`;
 
-const url = `url("data:image/svg+xml,${encodeURIComponent(tile)}")`;
+export const wallpaperUrl = `url("data:image/svg+xml,${encodeURIComponent(tile)}")`;
 
 export default function Wallpaper() {
-  return <div className="wallpaper" aria-hidden style={{ backgroundImage: url }} />;
+  return <div className="wallpaper" aria-hidden style={{ backgroundImage: wallpaperUrl }} />;
 }
