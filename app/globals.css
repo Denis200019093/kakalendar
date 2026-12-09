@@ -217,83 +217,234 @@ h3 {
   visibility: hidden;
   pointer-events: none;
 }
-.loader-poop {
-  font-size: 72px;
-  line-height: 1;
-  animation: loader-bounce 0.9s cubic-bezier(0.5, 0, 0.5, 1) infinite alternate;
+/* Soft-serve pile: 2.8s loop. Stream pipes down, tiers land one by one with a
+   squish, tip curls on top, face pops in, short hold, then it all fades and repeats. */
+.pile {
+  overflow: visible;
 }
-.loader-shadow {
-  width: 56px;
-  height: 10px;
-  margin-top: 10px;
-  border-radius: 50%;
-  background: rgba(244, 91, 139, 0.25);
-  animation: loader-shadow 0.9s cubic-bezier(0.5, 0, 0.5, 1) infinite alternate;
+.pile * {
+  transform-box: fill-box;
 }
-.loader-dots {
-  display: flex;
-  gap: 8px;
-  margin-top: 28px;
+.nozzle {
+  fill: #f45b8b;
 }
-.loader-dots span {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--pink);
-  animation: loader-dot 1.2s ease-in-out infinite;
+.stream,
+.tier,
+.tier ellipse {
+  fill: #8a5a33;
 }
-.loader-dots span:nth-child(2) {
-  animation-delay: 0.15s;
+.tier-1 ellipse {
+  fill: #74482a;
 }
-.loader-dots span:nth-child(3) {
-  animation-delay: 0.3s;
+.tier-tip {
+  fill: #9a6a40;
 }
-@keyframes loader-bounce {
+.ridge {
+  fill: none;
+  stroke: #b07a4b;
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+.pile-shadow {
+  fill: rgba(244, 91, 139, 0.22);
+  transform-origin: 50% 50%;
+  animation: pile-shadow 2.8s ease-out infinite;
+}
+.eye {
+  fill: #fff;
+}
+.pupil {
+  fill: #2d2230;
+}
+.smile {
+  fill: none;
+  stroke: #2d2230;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.stream-sway {
+  animation: pile-sway 0.35s ease-in-out infinite alternate;
+}
+.stream {
+  transform-origin: 50% 0%;
+  animation: pile-stream 2.8s linear infinite;
+}
+.pile-body {
+  transform-origin: 50% 100%;
+  animation: pile-body 2.8s ease-in-out infinite;
+}
+.tier {
+  transform-origin: 50% 100%;
+}
+.tier-1 {
+  animation: pile-tier-1 2.8s ease-out infinite;
+}
+.tier-2 {
+  animation: pile-tier-2 2.8s ease-out infinite;
+}
+.tier-3 {
+  animation: pile-tier-3 2.8s ease-out infinite;
+}
+.tier-tip {
+  transform-origin: 30% 100%;
+  animation: pile-tip 2.8s ease-out infinite;
+}
+.face {
+  transform-origin: 50% 50%;
+  animation: pile-face 2.8s ease-out infinite;
+}
+
+@keyframes pile-sway {
   from {
-    transform: translateY(0) scale(1.06, 0.94);
+    transform: translateX(-3px);
   }
   to {
-    transform: translateY(-26px) scale(1);
+    transform: translateX(3px);
   }
 }
-@keyframes loader-shadow {
-  from {
-    transform: scaleX(1);
-    opacity: 1;
+/* stream length follows the top of the growing pile, then retracts */
+@keyframes pile-stream {
+  0% {
+    transform: scaleY(0);
   }
-  to {
-    transform: scaleX(0.6);
-    opacity: 0.5;
+  8% {
+    transform: scaleY(1);
   }
-}
-@keyframes loader-dot {
-  0%,
-  80%,
+  22% {
+    transform: scaleY(0.84);
+  }
+  38% {
+    transform: scaleY(0.66);
+  }
+  54% {
+    transform: scaleY(0.5);
+  }
+  62% {
+    transform: scaleY(0.33);
+  }
+  66%,
   100% {
-    opacity: 0.25;
-    transform: scale(0.8);
+    transform: scaleY(0);
   }
-  40% {
-    opacity: 1;
+}
+@keyframes pile-tier-1 {
+  0%,
+  7% {
+    transform: scale(0.25, 0);
+  }
+  15% {
+    transform: scale(1.12, 0.82);
+  }
+  21%,
+  100% {
+    transform: scale(1, 1);
+  }
+}
+@keyframes pile-tier-2 {
+  0%,
+  23% {
+    transform: scale(0.25, 0);
+  }
+  31% {
+    transform: scale(1.12, 0.82);
+  }
+  37%,
+  100% {
+    transform: scale(1, 1);
+  }
+}
+@keyframes pile-tier-3 {
+  0%,
+  39% {
+    transform: scale(0.25, 0);
+  }
+  47% {
+    transform: scale(1.14, 0.8);
+  }
+  53%,
+  100% {
+    transform: scale(1, 1);
+  }
+}
+@keyframes pile-tip {
+  0%,
+  55% {
+    transform: scale(0.2, 0) rotate(-20deg);
+  }
+  62% {
+    transform: scale(1.1, 1.05) rotate(6deg);
+  }
+  67%,
+  100% {
+    transform: scale(1, 1) rotate(0);
+  }
+}
+@keyframes pile-face {
+  0%,
+  68% {
+    transform: scale(0);
+  }
+  73% {
+    transform: scale(1.25);
+  }
+  77%,
+  100% {
     transform: scale(1);
   }
 }
+@keyframes pile-shadow {
+  0%,
+  7% {
+    transform: scaleX(0.3);
+    opacity: 0;
+  }
+  21%,
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+/* happy wiggle, then fade out before the next loop */
+@keyframes pile-body {
+  0%,
+  78% {
+    transform: none;
+    opacity: 1;
+  }
+  82% {
+    transform: scale(1.04, 0.96);
+  }
+  86% {
+    transform: scale(0.98, 1.02);
+  }
+  90% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(6px) scale(0.92);
+    opacity: 0;
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   .loader {
     background: #000;
   }
-  .loader-shadow {
-    background: rgba(255, 143, 177, 0.22);
-  }
-  .loader-dots span {
-    background: var(--pink-2);
+  .pile-shadow {
+    fill: rgba(255, 143, 177, 0.2);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .loader-poop,
-  .loader-shadow,
-  .loader-dots span {
-    animation: none;
+  .pile *,
+  .pile-body,
+  .stream-sway {
+    animation: none !important;
+  }
+  .stream-sway {
+    display: none;
   }
 }
 
