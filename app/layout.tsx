@@ -15,6 +15,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#fff5f8",
+  // Tell Chrome from the first byte that the page is light-only, so it neither
+  // paints a dark canvas before the page shows up nor auto-darkens the app.
+  colorScheme: "only light",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
