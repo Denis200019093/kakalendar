@@ -170,12 +170,131 @@ h3 {
   margin: 0 auto;
   padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 150px);
 }
-.splash {
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  font-size: 56px;
-  padding: 0;
+/* ---------- update banner ---------- */
+.update-banner {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 10px);
+  left: 16px;
+  right: 16px;
+  max-width: 448px;
+  margin: 0 auto;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 16px;
+  border-radius: 999px;
+  background: var(--text);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(45, 34, 48, 0.25);
+  animation: rise 0.2s ease-out;
+}
+.update-banner button {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--pink);
+  color: #fff;
+  font-weight: 800;
+}
+
+/* ---------- loader (follows phone dark mode; the app itself stays light) ---------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+.loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loader-poop {
+  font-size: 72px;
+  line-height: 1;
+  animation: loader-bounce 0.9s cubic-bezier(0.5, 0, 0.5, 1) infinite alternate;
+}
+.loader-shadow {
+  width: 56px;
+  height: 10px;
+  margin-top: 10px;
+  border-radius: 50%;
+  background: rgba(244, 91, 139, 0.25);
+  animation: loader-shadow 0.9s cubic-bezier(0.5, 0, 0.5, 1) infinite alternate;
+}
+.loader-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 28px;
+}
+.loader-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pink);
+  animation: loader-dot 1.2s ease-in-out infinite;
+}
+.loader-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.loader-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes loader-bounce {
+  from {
+    transform: translateY(0) scale(1.06, 0.94);
+  }
+  to {
+    transform: translateY(-26px) scale(1);
+  }
+}
+@keyframes loader-shadow {
+  from {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  to {
+    transform: scaleX(0.6);
+    opacity: 0.5;
+  }
+}
+@keyframes loader-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .loader {
+    background: #000;
+  }
+  .loader-shadow {
+    background: rgba(255, 143, 177, 0.22);
+  }
+  .loader-dots span {
+    background: var(--pink-2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-poop,
+  .loader-shadow,
+  .loader-dots span {
+    animation: none;
+  }
 }
 
 .top {

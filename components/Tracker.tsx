@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import EntrySheet, { type Draft } from "./EntrySheet";
+import Loader from "./Loader";
 import { MONTHS, MONTHS_GEN, WEEKDAYS, WEEKDAYS_FULL, dayKey, parseKey, hhmm, firstOfMonth, longDate } from "@/lib/dates";
 import { BRISTOL, COLORS, ENTRY_COLUMNS, hasDetails, hasRedFlag, type Entry } from "@/lib/symptoms";
 
@@ -14,7 +15,7 @@ type SheetState = { entry: Entry | null } | null;
 export default function Tracker({ email }: { email: string }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  if (!mounted) return <main className="app splash">💩</main>;
+  if (!mounted) return <Loader />;
   return <TrackerInner email={email} />;
 }
 
@@ -27,6 +28,7 @@ function TrackerInner({ email }: { email: string }) {
   const [selected, setSelected] = useState(todayKey);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [loading, setLoading] = useState(true);
+  const [booted, setBooted] = useState(false); // first month of data has arrived
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
   const [sheet, setSheet] = useState<SheetState>(null);
@@ -62,6 +64,7 @@ function TrackerInner({ email }: { email: string }) {
         if (error) showError(error.message);
         else setEntries((data ?? []) as Entry[]);
         setLoading(false);
+        setBooted(true);
       });
     return () => {
       cancelled = true;
@@ -377,6 +380,8 @@ function TrackerInner({ email }: { email: string }) {
           onDelete={sheet.entry ? deleteEntry : undefined}
         />
       )}
+
+      <Loader hidden={booted} />
     </main>
   );
 }
