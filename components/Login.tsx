@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { signalReady } from "@/lib/ready";
 
 export default function Login() {
   const [loading, setLoading] = useState(false);
@@ -18,6 +19,8 @@ export default function Login() {
       setLoading(false);
     }
   }
+
+  useEffect(signalReady, []);
 
   return (
     <main className="login">

@@ -1,6 +1,5 @@
-import Loader from "@/components/Loader";
-
-// Shown instantly while the server checks the session and renders the page.
+// Empty on purpose: this Suspense boundary lets the layout (with the boot
+// loader) reach the phone right away while the server checks the session.
 export default function Loading() {
-  return <Loader />;
+  return null;
 }

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import EntrySheet, { type Draft } from "./EntrySheet";
-import Loader from "./Loader";
+import { signalReady } from "@/lib/ready";
 import { MONTHS, MONTHS_GEN, WEEKDAYS, WEEKDAYS_FULL, dayKey, parseKey, hhmm, firstOfMonth, longDate } from "@/lib/dates";
 import { BRISTOL, COLORS, ENTRY_COLUMNS, hasDetails, hasRedFlag, type Entry } from "@/lib/symptoms";
 
@@ -15,7 +15,7 @@ type SheetState = { entry: Entry | null } | null;
 export default function Tracker({ email }: { email: string }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  if (!mounted) return <Loader />;
+  if (!mounted) return null; // the boot loader from the layout is on screen meanwhile
   return <TrackerInner email={email} />;
 }
 
@@ -70,6 +70,10 @@ function TrackerInner({ email }: { email: string }) {
       cancelled = true;
     };
   }, [grid, supabase, showError]);
+
+  useEffect(() => {
+    if (booted) signalReady();
+  }, [booted]);
 
   useEffect(() => {
     if (!toast) return;
@@ -380,8 +384,6 @@ function TrackerInner({ email }: { email: string }) {
           onDelete={sheet.entry ? deleteEntry : undefined}
         />
       )}
-
-      <Loader hidden={booted} />
     </main>
   );
 }

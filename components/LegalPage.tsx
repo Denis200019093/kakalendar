@@ -1,8 +1,10 @@
 import Link from "next/link";
+import ReadySignal from "./ReadySignal";
 
 export default function LegalPage({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <main className="legal">
+      <ReadySignal />
       <div className="card legal-card">
         <Link href="/" className="legal-back">
           ‹ Какалендар

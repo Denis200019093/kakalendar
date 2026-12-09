@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Nunito } from "next/font/google";
 import Wallpaper from "@/components/Wallpaper";
 import UpdateChecker from "@/components/UpdateChecker";
+import BootLoader from "@/components/BootLoader";
 import "./globals.css";
 
 const nunito = Nunito({ subsets: ["latin", "cyrillic"], weight: ["400", "600", "700", "800"] });
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Wallpaper />
         {children}
         <UpdateChecker />
+        <BootLoader />
       </body>
     </html>
   );

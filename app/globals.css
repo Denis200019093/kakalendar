@@ -217,7 +217,13 @@ h3 {
   visibility: hidden;
   pointer-events: none;
 }
-/* Soft-serve pile: 2.8s loop. Stream pipes down, tiers land one by one with a
+/* freeze on the finished pile while the screen fades away */
+.loader.hidden .pile *,
+.loader.hidden .pile-body,
+.loader.hidden .stream-sway {
+  animation-play-state: paused;
+}
+/* Soft-serve pile: 2.2s loop (CYCLE_MS in BootLoader.tsx). Stream pipes down, tiers land one by one with a
    squish, tip curls on top, face pops in, short hold, then it all fades and repeats. */
 .pile {
   overflow: visible;
@@ -249,7 +255,7 @@ h3 {
 .pile-shadow {
   fill: rgba(244, 91, 139, 0.22);
   transform-origin: 50% 50%;
-  animation: pile-shadow 2.8s ease-out infinite;
+  animation: pile-shadow 2.2s ease-out infinite;
 }
 .eye {
   fill: #fff;
@@ -269,31 +275,31 @@ h3 {
 }
 .stream {
   transform-origin: 50% 0%;
-  animation: pile-stream 2.8s linear infinite;
+  animation: pile-stream 2.2s linear infinite;
 }
 .pile-body {
   transform-origin: 50% 100%;
-  animation: pile-body 2.8s ease-in-out infinite;
+  animation: pile-body 2.2s ease-in-out infinite;
 }
 .tier {
   transform-origin: 50% 100%;
 }
 .tier-1 {
-  animation: pile-tier-1 2.8s ease-out infinite;
+  animation: pile-tier-1 2.2s ease-out infinite;
 }
 .tier-2 {
-  animation: pile-tier-2 2.8s ease-out infinite;
+  animation: pile-tier-2 2.2s ease-out infinite;
 }
 .tier-3 {
-  animation: pile-tier-3 2.8s ease-out infinite;
+  animation: pile-tier-3 2.2s ease-out infinite;
 }
 .tier-tip {
   transform-origin: 30% 100%;
-  animation: pile-tip 2.8s ease-out infinite;
+  animation: pile-tip 2.2s ease-out infinite;
 }
 .face {
   transform-origin: 50% 50%;
-  animation: pile-face 2.8s ease-out infinite;
+  animation: pile-face 2.2s ease-out infinite;
 }
 
 @keyframes pile-sway {
